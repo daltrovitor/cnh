@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { clearBiometric } from "@/lib/biometric";
 import { defaultProfile, loadProfile, saveProfile, syncIdbProfile, type Profile } from "@/lib/profile";
 import { CardScreen } from "./CardScreen";
 import { CrlvScreen } from "./CrlvScreen";
@@ -59,18 +58,14 @@ export function CampusApp() {
 
   return (
     <div className="mx-auto w-full max-w-[480px] overflow-x-hidden min-h-dvh bg-white shadow-xl">
-      {view === "lock" && <LockScreen onUnlock={() => setView("home")} />}
+      {view === "lock" && <LockScreen onEnter={() => setView("home")} />}
       {view === "home" && (
         <HomeScreen
           profile={profile}
           onOpenCard={() => setView("card")}
           onOpenCrlv={() => setView("crlv")}
           onOpenEditor={() => setView("edit")}
-          onLock={() => setView("lock")}
-          onResetBiometric={() => {
-            clearBiometric();
-            setView("lock");
-          }}
+          onExit={() => setView("lock")}
         />
       )}
       {view === "card" && (

@@ -26,8 +26,7 @@ type Props = {
   onOpenCard: () => void;
   onOpenCrlv: () => void;
   onOpenEditor: () => void;
-  onLock: () => void;
-  onResetBiometric: () => void;
+  onExit: () => void;
 };
 
 export function HomeScreen({
@@ -35,8 +34,7 @@ export function HomeScreen({
   onOpenCard,
   onOpenCrlv,
   onOpenEditor,
-  onLock,
-  onResetBiometric,
+  onExit,
 }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
@@ -252,22 +250,11 @@ export function HomeScreen({
                 type="button"
                 onClick={() => {
                   setMenuOpen(false);
-                  onLock();
+                  onExit();
                 }}
                 className="flex h-12 items-center gap-3 rounded-lg px-4 text-left text-sm font-semibold hover:bg-slate-100 text-slate-700"
               >
-                <span>Bloquear aplicativo</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onResetBiometric();
-                  setMenuOpen(false);
-                }}
-                className="flex h-12 items-center gap-3 rounded-lg px-4 text-left text-sm font-semibold hover:bg-slate-100 text-slate-700"
-              >
-                <span>Redefinir biometria</span>
+                <span>Voltar à tela de entrada</span>
               </button>
             </div>
           </nav>

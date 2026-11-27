@@ -2,52 +2,10 @@
 "use client";
 
 import { ShieldCheck, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { hasRegisteredBiometric, isBiometricAvailable, verifyBiometric } from "@/lib/biometric";
+import { useState } from "react";
 
-const DEFAULT_LABEL = "ENTRAR COM biometria";
-
-type LockState =
-  | { status: "checking" }
-  | { status: "ready"; registered: boolean }
-  | { status: "verifying"; registered: boolean }
-  | { status: "unsupported" };
-
-export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
-  const [state, setState] = useState<LockState>({ status: "checking" });
-  const [error, setError] = useState<string | null>(null);
+export function LockScreen({ onEnter }: { onEnter: () => void }) {
   const [modalContent, setModalContent] = useState<"terms" | "privacy" | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    isBiometricAvailable().then((available) => {
-      if (!alive) return;
-      setState(available ? { status: "ready", registered: hasRegisteredBiometric() } : { status: "unsupported" });
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleUnlock() {
-    if (state.status !== "ready") return;
-    setError(null);
-    setState({ status: "verifying", registered: state.registered });
-    const result = await verifyBiometric();
-    if (result.ok) {
-      onUnlock();
-      return;
-    }
-    setError(result.message);
-    setState({ status: "ready", registered: hasRegisteredBiometric() });
-  }
-
-  const label =
-    state.status === "verifying"
-      ? "Verificando biometria…"
-      : state.status === "ready" && !state.registered
-        ? "Cadastrar biometria facial"
-        : DEFAULT_LABEL;
 
   return (
     <main className="screen-in relative flex min-h-dvh w-full flex-col justify-end overflow-hidden bg-slate-900 select-none">
@@ -95,51 +53,14 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
           </p>
         </div>
 
-        {/* 3. Botão de Biometria Facial */}
-        <div className="mt-6 flex w-full max-w-sm flex-col items-center gap-2.5">
-          {state.status === "unsupported" ? (
-            <button
-              type="button"
-              onClick={onUnlock}
-              className="flex h-14 w-full cursor-pointer items-center justify-center rounded-full bg-[#1651c0] px-6 text-[15px] font-medium uppercase text-white shadow-[0_4px_10px_rgba(22,81,192,0.35)] transition-transform active:scale-[0.98] hover:bg-[#1242ab]"
-            >
-              ENTRAR COM&nbsp;<strong className="font-bold normal-case">biometria</strong>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleUnlock}
-              disabled={state.status !== "ready"}
-              className="flex h-14 w-full cursor-pointer items-center justify-center rounded-full bg-[#1651c0] px-6 text-[15px] font-medium uppercase text-white shadow-[0_4px_10px_rgba(22,81,192,0.35)] transition-transform active:scale-[0.98] hover:bg-[#1242ab] disabled:opacity-60"
-            >
-              {state.status === "checking" ? (
-                "INICIANDO…"
-              ) : label === DEFAULT_LABEL ? (
-                <>
-                  ENTRAR COM&nbsp;<strong className="font-bold normal-case">biometria</strong>
-                </>
-              ) : (
-                label
-              )}
-            </button>
-          )}
-
-          {/* Opção secundária sem biometria */}
-          {state.status !== "unsupported" && (
-            <button
-              type="button"
-              onClick={onUnlock}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors py-1"
-            >
-              Entrar sem biometria
-            </button>
-          )}
-
-          {error && (
-            <p role="alert" className="text-center text-xs font-bold text-red-600">
-              {error}
-            </p>
-          )}
+        <div className="mt-6 w-full max-w-sm">
+          <button
+            type="button"
+            onClick={onEnter}
+            className="flex h-14 w-full items-center justify-center rounded-full bg-[#1651c0] px-6 text-[15px] font-medium uppercase text-white shadow-[0_4px_10px_rgba(22,81,192,0.35)] transition-transform active:scale-[0.98] hover:bg-[#1242ab] motion-reduce:transition-none"
+          >
+            Entrar
+          </button>
         </div>
       </div>
 
@@ -173,19 +94,19 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
               {modalContent === "terms" ? (
                 <div className="flex flex-col gap-2">
                   <p>
-                    O aplicativo oficial da CNH do Brasil disponibiliza a versão digital da Carteira Nacional de Habilitação e do CRLV-e com a mesma validade jurídica do documento impresso em todo o território nacional.
+                    Para consultar documentos oficiais de trânsito, use os canais do governo.
                   </p>
                   <p>
-                    O usuário é responsável pela veracidade dos dados exibidos e pela guarda das credenciais biométricas cadastradas em seu dispositivo móvel.
+                    Você é responsável pelos dados que insere e compartilha.
                   </p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
                   <p>
-                    Seus dados pessoais, fotos e documentos são armazenados localmente no seu dispositivo móvel através de armazenamento seguro (Web Storage e Cache PWA), garantindo privacidade e disponibilidade offline.
+                    Os dados e as fotos que você insere são armazenados no navegador deste aparelho.
                   </p>
                   <p>
-                    A autenticação biométrica é processada diretamente pelo hardware de segurança do seu aparelho celular.
+                    A tela de entrada pode ser aberta por quem tem acesso ao app neste aparelho.
                   </p>
                 </div>
               )}

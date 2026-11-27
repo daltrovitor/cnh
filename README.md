@@ -4,7 +4,7 @@ Aplicativo oficial digital para visualização e gerenciamento da Carteira Nacio
 
 ## Recursos
 
-- **Entrada com Biometria Facial**: Reconhecimento biométrico seguro via WebAuthn nativo do dispositivo móvel.
+- **Entrada**: O botão Entrar abre a tela inicial diretamente.
 - **Visualização da Habilitação (CNH)**:
   - Frente oficial com foto, assinatura, dados do condutor e brasão da República Federativa do Brasil.
   - Verso oficial com categorias habilitadas (A, B, C, D, E, ACC) e observações (EAR).
