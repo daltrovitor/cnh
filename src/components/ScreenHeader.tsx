@@ -4,10 +4,12 @@ import { ChevronLeft } from "lucide-react";
 export function ScreenHeader({
   title,
   subtitle,
+  subtitleSuffix,
   onBack,
 }: {
   title: string;
   subtitle?: string;
+  subtitleSuffix?: string;
   onBack: () => void;
 }) {
   return (
@@ -25,9 +27,10 @@ export function ScreenHeader({
           <h1 className="text-base font-bold tracking-wider text-white uppercase leading-tight truncate">
             {title}
           </h1>
-          {subtitle && (
-            <span className="text-[11px] font-medium text-slate-300 uppercase tracking-tight truncate leading-tight">
-              {subtitle}
+          {(subtitle || subtitleSuffix) && (
+            <span className="flex min-w-0 gap-1 text-[11px] font-medium text-slate-300 uppercase tracking-tight leading-tight">
+              {subtitle && <span className="truncate" title={subtitle}>{subtitle}</span>}
+              {subtitleSuffix && <span className="shrink-0">{subtitle && "/ "}{subtitleSuffix}</span>}
             </span>
           )}
         </div>

@@ -2,13 +2,14 @@
 // Service Worker Oficial: CNH do Brasil
 // Cache offline para garantir disponibilidade dos documentos mesmo sem internet.
 
-const CACHE_NAME = "cnh-brasil-pwa-v3";
+const CACHE_NAME = "cnh-brasil-pwa-v4";
 const ASSETS_TO_CACHE = [
   "/",
   "/app-icon-brasil.png",
   "/driver-bg-clean.png",
   "/logo-brasil.png",
   "/cnh-doc-official.png",
+  "/qr-consulta-cnh.png",
   "/crlv-doc-official.png",
   "/favicon.ico",
 ];

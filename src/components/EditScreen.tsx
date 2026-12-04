@@ -9,6 +9,11 @@ import { SignatureModal } from "./SignatureModal";
 
 type TextField = Exclude<keyof Profile, "photo" | "signature">;
 
+const STATES = [
+  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
+  "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+];
+
 type Props = {
   profile: Profile;
   onBack: () => void;
@@ -21,6 +26,7 @@ function FormInput({
   value,
   error,
   placeholder,
+  maxLength,
   onChange,
   className = "",
   inputClassName = "",
@@ -30,6 +36,7 @@ function FormInput({
   value: string;
   error?: string;
   placeholder?: string;
+  maxLength?: number;
   onChange: (val: string) => void;
   className?: string;
   inputClassName?: string;
@@ -44,6 +51,7 @@ function FormInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        maxLength={maxLength}
         className={`h-11 rounded-xl border bg-white px-3 text-sm font-semibold text-slate-900 focus:outline-none transition-colors ${
           error ? "border-red-500 focus:border-red-500" : "border-slate-300 focus:border-[#19234e]"
         } ${inputClassName}`}
@@ -258,9 +266,40 @@ export function EditScreen({ profile, onBack, onSave }: Props) {
                 value={draft.name}
                 error={errors.name}
                 placeholder="Nome do condutor"
+                maxLength={70}
                 onChange={(v) => update("name", v)}
                 inputClassName="uppercase"
               />
+
+              <div className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,1fr)] gap-3">
+                <FormInput
+                  id="f-nationality"
+                  label="Nacionalidade"
+                  value={draft.nationality}
+                  error={errors.nationality}
+                  placeholder="Ex.: Brasileira"
+                  maxLength={40}
+                  onChange={(value) => update("nationality", value)}
+                  inputClassName="uppercase"
+                />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <label htmlFor="f-state" className="text-xs font-bold text-slate-700 uppercase">
+                    Estado (UF)
+                  </label>
+                  <select
+                    id="f-state"
+                    value={draft.state}
+                    onChange={(event) => update("state", event.target.value)}
+                    className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
+                  >
+                    <option value="">Selecione a UF</option>
+                    {draft.state && !STATES.includes(draft.state) && (
+                      <option value={draft.state}>{draft.state}</option>
+                    )}
+                    {STATES.map((state) => <option key={state} value={state}>{state}</option>)}
+                  </select>
+                </div>
+              </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <FormInput

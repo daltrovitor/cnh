@@ -1,6 +1,6 @@
 # CNH do Brasil — Carteira Digital de Trânsito
 
-Aplicativo oficial digital para visualização e gerenciamento da Carteira Nacional de Habilitação (CNH) e do Certificado de Registro e Licenciamento de Veículo (CRLV-e).
+Aplicativo de demonstração para visualização de prévias da CNH e do CRLV-e com dados armazenados no aparelho.
 
 ## Recursos
 
@@ -8,7 +8,7 @@ Aplicativo oficial digital para visualização e gerenciamento da Carteira Nacio
 - **Visualização da Habilitação (CNH)**:
   - Frente oficial com foto, assinatura, dados do condutor e brasão da República Federativa do Brasil.
   - Verso oficial com categorias habilitadas (A, B, C, D, E, ACC) e observações (EAR).
-  - QR Code Vio oficial do SERPRO/SENATRAN para validação de autenticidade em tempo real.
+  - QR Code de acesso à página de consulta oficial da Senatran no gov.br.
   - Histórico de emissões da CNH e exportação digital.
 - **Visualização do Licenciamento (CRLV-e)**:
   - Documento do veículo completo com QR Code Vio, RENAVAM, Placa, Chassi e especificações técnicas.

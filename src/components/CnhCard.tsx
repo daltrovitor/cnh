@@ -2,7 +2,10 @@
 "use client";
 
 import type { Profile } from "@/lib/profile";
-import { QrCodeVioSvg } from "./BrasaoRepublica";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+
+const CNH_CONSULTATION_URL = "https://www.gov.br/pt-br/servicos/validar-cnh";
 
 /**
  * Verifica se a documentação está completa para exibição na CNH Oficial.
@@ -104,8 +107,8 @@ export function CnhCardFront({ profile }: { profile: Profile }) {
 
   return (
     <article
-      aria-label="Frente da Carteira Nacional de Habilitação Oficial"
-      className="relative select-none overflow-hidden rounded-md shadow-[0_12px_32px_-10px_rgba(20,83,45,0.3)] border border-[#1b3d2b]/30 bg-[#eaf5ee] w-full aspect-[692/955] max-w-full [container-type:inline-size]"
+      aria-label="Prévia da frente da habilitação"
+      className="relative select-none overflow-hidden rounded-md shadow-[0_12px_32px_-10px_rgba(20,83,45,0.3)] border border-[#1b3d2b]/30 bg-[#eaf5ee] w-full aspect-[692/955] max-w-[345px] [container-type:inline-size]"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -115,6 +118,10 @@ export function CnhCardFront({ profile }: { profile: Profile }) {
         className="absolute inset-0 h-full w-full pointer-events-none"
         draggable={false}
       />
+
+      <span className="absolute top-0 left-0 z-30 rounded-br-md bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-950">
+        PRÉVIA · SEM VALIDADE
+      </span>
 
       {/* Nº do espelho (horizontal, canto superior esquerdo) */}
       <div
@@ -175,9 +182,10 @@ export function CnhCardFront({ profile }: { profile: Profile }) {
           className={`absolute z-10 flex items-center overflow-hidden [writing-mode:vertical-rl] ${center ? "justify-center" : "justify-start"}`}
           style={{ ...px(...box), backgroundColor: DOC_GREEN, boxShadow: FEATHER, paddingTop: "0.3cqw" }}
         >
-          {isComplete && value ? (
+          {(isComplete || key === "nationality") && value ? (
             <span
-              className="whitespace-nowrap"
+              className={key === "nationality" ? "max-h-full truncate" : "whitespace-nowrap"}
+              title={key === "nationality" ? value : undefined}
               style={{ ...DATA_FONT, color: red ? INK_RED : INK_DARK }}
             >
               {value}
@@ -241,7 +249,7 @@ export function CnhCardBack({ profile }: { profile: Profile }) {
 
   return (
     <article
-      aria-label="Verso da Carteira Nacional de Habilitação Oficial"
+      aria-label="Prévia do verso da habilitação"
       className="relative flex h-[485px] w-[345px] max-w-full flex-col justify-between overflow-hidden rounded-md border border-[#1b3d2b] bg-[#edf5ee] p-3 shadow-[0_12px_32px_-10px_rgba(20,83,45,0.3)] select-none text-slate-900"
       style={{
         backgroundImage: `
@@ -255,10 +263,10 @@ export function CnhCardBack({ profile }: { profile: Profile }) {
       {/* Topo do Verso */}
       <div className="flex items-center justify-between border-b border-[#2b533d]/40 pb-1.5">
         <span className="text-[9px] font-black tracking-wider text-[#111914] uppercase">
-          CATEGORIAS AUTORIZADAS / SENATRAN
+          CATEGORIAS INFORMADAS
         </span>
         <span className="text-[8.5px] font-bold text-emerald-900">
-          SERPRO / GOV.BR
+          PRÉVIA · SEM VALIDADE
         </span>
       </div>
 
@@ -319,35 +327,36 @@ export function CnhCardBack({ profile }: { profile: Profile }) {
   );
 }
 
-/** Slide do QR Code Vio Oficial com Alta Resolução e Fidelidade */
-export function CnhVioQrSlide({ profile }: { profile: Profile }) {
+export function CnhConsultationQrSlide() {
   return (
     <article
-      aria-label="QR Code de autenticidade Vio"
-      className="relative flex h-[485px] w-[345px] max-w-full mx-auto flex-col items-center justify-between overflow-hidden rounded-md border border-emerald-900/35 bg-white p-5 shadow-[0_12px_32px_-12px_rgba(20,83,45,0.25)] select-none text-center"
+      aria-labelledby="cnh-qr-title"
+      className="flex min-h-[435px] w-full max-w-[345px] flex-col items-center justify-center gap-5 rounded-2xl bg-[#19234e] px-5 py-6 text-center text-white shadow-md"
     >
-      <div className="flex flex-col items-center gap-1">
-        <span className="text-[11px] font-black tracking-widest text-[#19234e] uppercase">
-          Validação Digital de Autenticidade
-        </span>
-        <span className="text-xs text-slate-500">
-          Escaneie com o aplicativo oficial <strong className="text-blue-700">Vio</strong>
-        </span>
+      <div>
+        <h2 id="cnh-qr-title" className="text-xl font-bold">Consultar no gov.br</h2>
+        <p className="mt-1 text-sm text-slate-200">Aponte a câmera de outro aparelho.</p>
       </div>
 
-      {/* QR Code Vio Oficial em SVG de Alta Resolução */}
-      <div className="relative aspect-square w-52 rounded-lg border-2 border-slate-900 p-2 shadow-sm bg-white">
-        <QrCodeVioSvg className="h-full w-full" />
-      </div>
+      <Image
+        src="/qr-consulta-cnh.png"
+        alt="QR Code para abrir o serviço de validação da CNH no gov.br"
+        width={492}
+        height={492}
+        unoptimized
+        draggable={false}
+        className="aspect-square h-auto w-full max-w-[246px] rounded-lg bg-white [image-rendering:pixelated]"
+      />
 
-      <div className="flex flex-col gap-0.5 text-center">
-        <span className="font-mono text-[11px] font-bold text-slate-800">
-          RENACH: {profile.registerNumber || "00000000000"}
-        </span>
-        <span className="text-[9.5px] text-slate-500">
-          Certificação digital assinada pelo SERPRO
-        </span>
-      </div>
+      <a
+        href={CNH_CONSULTATION_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-[#19234e] hover:bg-slate-100 focus-visible:outline-white"
+      >
+        Abrir consulta oficial
+        <ArrowUpRight aria-hidden className="size-4" />
+      </a>
     </article>
   );
 }
@@ -361,19 +370,23 @@ export function CnhDetailsSlide({ profile }: { profile: Profile }) {
     >
       <div className="border-b border-slate-100 pb-2">
         <h3 className="text-sm font-bold text-[#19234e] uppercase">
-          Certificado Digital do Condutor
+          Dados do condutor
         </h3>
-        <p className="text-[10.5px] text-slate-500">Secretaria Nacional de Trânsito — SENATRAN</p>
+        <p className="text-[10.5px] text-slate-500">Dados locais da prévia</p>
       </div>
 
       <div className="flex flex-col gap-2.5 py-2 text-xs">
-        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+        <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
           <span className="text-slate-500">Nome:</span>
-          <span className="font-bold text-right">{profile.name || "—"}</span>
+          <span className="min-w-0 break-words text-right font-bold">{profile.name || "—"}</span>
         </div>
         <div className="flex justify-between border-b border-slate-100 pb-1.5">
           <span className="text-slate-500">CPF:</span>
           <span className="font-mono font-bold">{profile.cpf || "—"}</span>
+        </div>
+        <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
+          <span className="text-slate-500">Nacionalidade:</span>
+          <span className="min-w-0 break-words text-right font-bold">{profile.nationality || "—"}</span>
         </div>
         <div className="flex justify-between border-b border-slate-100 pb-1.5">
           <span className="text-slate-500">RG / UF:</span>
@@ -392,15 +405,15 @@ export function CnhDetailsSlide({ profile }: { profile: Profile }) {
           <span className="font-bold text-emerald-700">{profile.validUntil || "—"}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-slate-500">Situação:</span>
-          <span className="font-bold text-emerald-600">
-            {isDocumentationComplete(profile) ? "REGULAR" : "PENDENTE DE PREENCHIMENTO"}
+          <span className="text-slate-500">Preenchimento:</span>
+          <span className="font-bold text-slate-700">
+            {isDocumentationComplete(profile) ? "DADOS PREENCHIDOS" : "PENDENTE"}
           </span>
         </div>
       </div>
 
       <div className="rounded-md bg-emerald-50 p-2 text-center text-[10.5px] text-emerald-800 font-medium">
-        Documento assinado digitalmente com certificado ICP-Brasil
+        Prévia sem validade oficial
       </div>
     </article>
   );

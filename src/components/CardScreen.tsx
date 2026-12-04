@@ -1,19 +1,21 @@
 // Hello World
 "use client";
 
-import { ShieldCheck, X } from "lucide-react";
+import { CalendarDays, X } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Profile } from "@/lib/profile";
 import { ScreenHeader } from "./ScreenHeader";
-import { CnhCardFront, CnhCardBack, CnhVioQrSlide, CnhDetailsSlide } from "./CnhCard";
+import { CnhCardFront, CnhCardBack, CnhConsultationQrSlide, CnhDetailsSlide } from "./CnhCard";
 import { IconCnhHistorico } from "./BrasaoRepublica";
 
 const SLIDES = [
-  { id: "frente", label: "Frente da CNH" },
-  { id: "verso", label: "Verso da CNH" },
-  { id: "qrcode", label: "QR Code Vio" },
-  { id: "detalhes", label: "Dados do Condutor" },
+  { id: "frente", label: "Frente" },
+  { id: "verso", label: "Verso" },
+  { id: "qrcode", label: "QR Code" },
+  { id: "detalhes", label: "Dados" },
 ] as const;
+
+const SLIDE_CLASS = "flex w-full shrink-0 snap-center items-center justify-center px-5 py-2";
 
 export function CardScreen({
   profile,
@@ -28,112 +30,75 @@ export function CardScreen({
   const [historyOpen, setHistoryOpen] = useState(false);
 
   function handleScroll() {
-    const el = trackRef.current;
-    if (!el) return;
-    const scrollLeft = el.scrollLeft;
-    const slides = Array.from(el.children) as HTMLElement[];
-    if (!slides.length) return;
-    const containerCenter = scrollLeft + el.clientWidth / 2;
-    let closestIndex = 0;
-    let minDiff = Infinity;
-    slides.forEach((slide, idx) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const diff = Math.abs(containerCenter - slideCenter);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIndex = idx;
-      }
-    });
-    if (closestIndex >= 0 && closestIndex < SLIDES.length) {
-      setActive(closestIndex);
-    }
+    const track = trackRef.current;
+    if (!track?.clientWidth) return;
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    setActive(Math.max(0, Math.min(SLIDES.length - 1, index)));
   }
 
   function goTo(index: number) {
-    const el = trackRef.current;
-    if (!el) return;
-    const slides = el.children;
-    if (slides[index]) {
-      (slides[index] as HTMLElement).scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      setActive(index);
-    }
+    const track = trackRef.current;
+    if (track) track.scrollTo({ left: index * track.clientWidth });
   }
 
   return (
     <div className="screen-in flex min-h-dvh flex-col bg-[#f5f6fa] select-none">
-      {/* Cabeçalho Oficial Navy exato da referência visual (Imagem 4) */}
       <ScreenHeader
         title="HABILITAÇÃO"
-        subtitle={profile.name ? `${profile.name.toUpperCase()} / ${profile.state || "SP"}` : ""}
+        subtitle={profile.name.toLocaleUpperCase("pt-BR")}
+        subtitleSuffix={profile.state.toLocaleUpperCase("pt-BR")}
         onBack={onBack}
       />
 
       <main className="flex flex-1 flex-col pb-6">
-        {/* Aviso Oficial Vio exato da Imagem 4 */}
-        <div className="pt-2 pb-1 px-4 text-center">
-          <p className="text-[12.5px] font-medium text-[#19234e]">
-            Verifique autenticidade do QR Code com o app{" "}
-            <a
-              href="https://servicos.serpro.gov.br/vio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-[#1d4ed8] underline hover:text-blue-800"
-            >
-              Vio
-            </a>
-          </p>
-        </div>
+        <p className="bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-950">
+          Prévia editável · sem validade oficial
+        </p>
 
-        {/* Carrossel da CNH com as 4 Páginas Oficiais separadas por gap-8 (sem colar os slides) */}
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto gap-8 px-6 mt-1 scroll-smooth"
+          className="no-scrollbar mt-1 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth"
+          role="region"
+          aria-label="Prévia da habilitação"
           aria-roledescription="carrossel"
         >
-          <div className="w-full shrink-0 snap-center py-2 flex justify-center items-center min-h-[485px]">
+          <div className={SLIDE_CLASS}>
             <CnhCardFront profile={profile} />
           </div>
-          <div className="w-full shrink-0 snap-center py-2 flex justify-center items-center">
+          <div className={SLIDE_CLASS}>
             <CnhCardBack profile={profile} />
           </div>
-          <div className="w-full shrink-0 snap-center py-2 flex justify-center items-center">
-            <CnhVioQrSlide profile={profile} />
+          <div className={SLIDE_CLASS} inert={active !== 2}>
+            <CnhConsultationQrSlide />
           </div>
-          <div className="w-full shrink-0 snap-center py-2 flex justify-center items-center">
+          <div className={SLIDE_CLASS}>
             <CnhDetailsSlide profile={profile} />
           </div>
         </div>
 
-        {/* Indicador de 4 pontos (Dots) exato da Imagem 4: pílula ativa azul + bolinhas cinzas */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Páginas da habilitação"
-          className="flex justify-center items-center gap-1.5 py-3"
+          className="mx-5 grid grid-cols-4 gap-1 rounded-xl bg-slate-200/70 p-1"
         >
           {SLIDES.map(({ id, label }, i) => (
             <button
               key={id}
               type="button"
-              role="tab"
-              aria-selected={active === i}
-              aria-label={label}
+              aria-pressed={active === i}
               onClick={() => goTo(i)}
-              className="flex items-center justify-center p-1 cursor-pointer"
+              className={`min-h-11 rounded-lg px-1 text-xs font-bold transition-colors ${
+                active === i ? "bg-[#19234e] text-white" : "text-slate-700 hover:bg-white"
+              }`}
             >
-              <span
-                className={`transition-all duration-300 ${
-                  active === i
-                    ? "h-1.5 w-6 rounded-full bg-[#19234e]"
-                    : "h-1.5 w-1.5 rounded-full bg-slate-300"
-                }`}
-              />
+              {label}
             </button>
           ))}
         </div>
 
         {/* Botão Único Inferior Oficial exato da Imagem 4 */}
-        <div className="mt-auto flex flex-col px-4 pt-1">
+        <div className="mt-auto flex flex-col px-4 pt-4">
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
@@ -160,7 +125,7 @@ export function CardScreen({
           <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                <CalendarDays className="h-5 w-5 text-slate-600" />
                 <h3 className="text-sm font-bold text-[#19234e]">Histórico de Emissões</h3>
               </div>
               <button
@@ -187,8 +152,8 @@ export function CardScreen({
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Status:</span>
-                <span className="font-bold text-emerald-600">
-                  {profile.name ? "ATIVO / EMITIDO" : "PENDENTE"}
+                <span className="font-bold text-slate-700">
+                  {profile.name ? "DADOS LOCAIS" : "PENDENTE"}
                 </span>
               </div>
             </div>
