@@ -119,9 +119,6 @@ export function CnhCardFront({ profile }: { profile: Profile }) {
         draggable={false}
       />
 
-      <span className="absolute top-0 left-0 z-30 rounded-br-md bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-950">
-        PRÉVIA · SEM VALIDADE
-      </span>
 
       {/* Nº do espelho (horizontal, canto superior esquerdo) */}
       <div
