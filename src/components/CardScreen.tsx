@@ -107,11 +107,7 @@ export function CardScreen({
             <span className="flex-1 text-sm font-bold leading-tight text-[#19234e]">
               Histórico de emissões da CNH
             </span>
-          </button>
-
-          <p className="mx-auto mt-3 w-fit rounded-full bg-amber-100 px-3 py-1.5 text-center text-xs font-semibold text-amber-950">
-            Simulação · sem validade oficial
-          </p>
+          
         </div>
       </main>
 
