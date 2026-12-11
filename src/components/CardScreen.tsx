@@ -75,40 +75,43 @@ export function CardScreen({
           </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Páginas da habilitação"
-          className="mx-5 grid grid-cols-4 gap-1 rounded-xl bg-slate-200/70 p-1"
-        >
-          {SLIDES.map(({ id, label }, i) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={active === i}
-              onClick={() => goTo(i)}
-              className={`min-h-11 rounded-lg px-1 text-xs font-bold transition-colors ${
-                active === i ? "bg-[#19234e] text-white" : "text-slate-700 hover:bg-white"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <div className="px-4 pb-5">
+          <div role="group" aria-label="Páginas da habilitação" className="mb-3 flex justify-center">
+            {SLIDES.map(({ id, label }, i) => (
+              <button
+                key={id}
+                type="button"
+                aria-label={label}
+                aria-pressed={active === i}
+                onClick={() => goTo(i)}
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#19234e]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 rounded-full transition-[width,background-color] motion-reduce:transition-none ${
+                    active === i ? "w-6 bg-[#19234e]" : "w-1.5 bg-slate-400"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
 
-        {/* Botão Único Inferior Oficial exato da Imagem 4 */}
-        <div className="mt-auto flex flex-col px-4 pt-4">
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="flex h-14 w-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 text-left shadow-sm transition-transform hover:bg-slate-50 active:scale-[0.99] cursor-pointer"
+            className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-2.5 text-left shadow-sm transition-transform hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#19234e] active:scale-[0.99]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#19234e]/10 text-[#19234e]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#19234e]/10 text-[#19234e]">
               <IconCnhHistorico className="h-5 w-5 text-[#19234e]" />
             </span>
-            <span className="flex-1 text-sm font-bold text-[#19234e]">
+            <span className="flex-1 text-sm font-bold leading-tight text-[#19234e]">
               Histórico de emissões da CNH
             </span>
           </button>
+
+          <p className="mx-auto mt-3 w-fit rounded-full bg-amber-100 px-3 py-1.5 text-center text-xs font-semibold text-amber-950">
+            Simulação · sem validade oficial
+          </p>
         </div>
       </main>
 
