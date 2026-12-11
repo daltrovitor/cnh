@@ -51,9 +51,7 @@ export function CardScreen({
       />
 
       <main className="flex flex-1 flex-col pb-6">
-        <p className="bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-950">
-          Prévia editável · sem validade oficial
-        </p>
+        
 
         <div
           ref={trackRef}
