@@ -84,7 +84,7 @@ export function CardScreen({
                 aria-label={label}
                 aria-pressed={active === i}
                 onClick={() => goTo(i)}
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#19234e]"
+                className="flex h-11 w-6 shrink-0 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#19234e]"
               >
                 <span
                   aria-hidden="true"
