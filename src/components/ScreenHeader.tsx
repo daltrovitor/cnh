@@ -5,11 +5,13 @@ export function ScreenHeader({
   title,
   subtitle,
   subtitleSuffix,
+  subtitleLocation,
   onBack,
 }: {
   title: string;
   subtitle?: string;
   subtitleSuffix?: string;
+  subtitleLocation?: string;
   onBack: () => void;
 }) {
   return (
@@ -31,6 +33,11 @@ export function ScreenHeader({
             <span className="flex min-w-0 gap-1 text-[11px] font-medium text-slate-300 uppercase tracking-tight leading-tight">
               {subtitle && <span className="truncate" title={subtitle}>{subtitle}</span>}
               {subtitleSuffix && <span className="shrink-0">{subtitle && "/ "}{subtitleSuffix}</span>}
+            </span>
+          )}
+          {subtitleLocation && (
+            <span className="truncate text-[11px] font-medium uppercase leading-tight tracking-tight text-slate-300" title={subtitleLocation}>
+              {subtitleLocation}
             </span>
           )}
         </div>

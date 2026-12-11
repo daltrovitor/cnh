@@ -29,6 +29,12 @@ export function CardScreen({
   const [active, setActive] = useState(0);
   const [historyOpen, setHistoryOpen] = useState(false);
 
+  const place = profile.birthPlace.trim().toLocaleUpperCase("pt-BR");
+  const placeWithUf = /^(.+?)\s*[-–—/,]\s*([A-Z]{2})$/.exec(place);
+  const city = placeWithUf?.[1]?.trim() ?? place;
+  const uf = placeWithUf?.[2] ?? profile.state.trim().toLocaleUpperCase("pt-BR");
+  const location = city && uf ? `${city} / ${uf}` : city;
+
   function handleScroll() {
     const track = trackRef.current;
     if (!track?.clientWidth) return;
@@ -46,7 +52,7 @@ export function CardScreen({
       <ScreenHeader
         title="HABILITAÇÃO"
         subtitle={profile.name.toLocaleUpperCase("pt-BR")}
-        subtitleSuffix={profile.state.toLocaleUpperCase("pt-BR")}
+        subtitleLocation={location}
         onBack={onBack}
       />
 
